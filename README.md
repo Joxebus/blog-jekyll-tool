@@ -64,6 +64,9 @@ author: "Omar Bautista"
 tags: "joxebus, programming, java, groovy, desveloper"
 ```
 
+The `editor` can be any command available on your terminal, GUI editors like `idea` or `code`
+and console editors like `nano`, `vi` or `vim` (the tool waits until the editor is closed).
+
 Follow the steps, and then you are ready to create your first blog post using the next command:
 
 ```shell script
