@@ -101,8 +101,10 @@ def newPost = { String title ->
     println "New post created at [${configFile.absolutePath}]"
     if(toolSettings.open_on_create == "y") {
         println "Opening file with [${toolSettings.editor}]"
-        String command = "${toolSettings.editor} ${configFile.absolutePath}"
-        command.execute()
+        // Share this terminal with the editor and wait for it to close,
+        // otherwise console editors like nano, vi or vim can't be used
+        List<String> command = "${toolSettings.editor}".tokenize() + configFile.absolutePath
+        new ProcessBuilder(command).inheritIO().start().waitFor()
     }
 
 }
